@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AXIOM0 Casino — Unit 04 3D Render Engine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #090b10; color: #e2e8f0; font-family: ui-monospace, monospace; overflow: hidden; }
+    #viewport { width: 100vw; height: 100vh; touch-action: none; }
+    #hud {
+      position: fixed; top: 16px; left: 16px; z-index: 10;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid #1e293b;
+      padding: 14px 18px; border-radius: 6px; font-size: 12px; line-height: 1.6;
+      backdrop-filter: blur(8px); min-width: 280px;
+    }
+    .badge { color: #38bdf8; font-weight: bold; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div class="badge">AXIOM0 // UNIT 04 RENDER ENGINE</div>
+    <div id="meta">Loading manifest...</div>
+    <div id="stats">Tris: 0 | Calls: 0</div>
+  </div>
+  <div id="viewport"></div>
+
+  <script type="module">
+    import { AxiomRenderEngine } from '../src/engine/AxiomRenderEngine.js';
+
+    const engine = new AxiomRenderEngine(document.getElementById('viewport'));
+    engine.start();
+
+    // Load sample manifest from specs/04-alien-3d-asset.manifest.json
+    const manifest = {
+      slug: 'orbital-relay-pod',
+      seed: 42089,
+      model: 'sample-placeholder',
+      coordinateSystem: 'Y-up-RH-meters',
+      dimensions: { x: 1.2, y: 2.4, z: 1.2 },
+      lods: [
+        { name: 'LOD0', triangles: 48000 },
+        { name: 'LOD1', triangles: 15000 },
+        { name: 'LOD2', triangles: 3500 },
+      ],
+      sha256: '0000000000000000000000000000000000000000000000000000000000000000',
+    };
+
+    engine.spawnManifestPlaceholder(manifest);
+    document.getElementById('meta').textContent =
+      `Asset: ${manifest.slug} (${manifest.dimensions.x}m × ${manifest.dimensions.y}m × ${manifest.dimensions.z}m)`;
+
+    setInterval(() => {
+      const { triangles } = engine.renderer.info.render;
+      const { calls } = engine.renderer.info.render;
+      document.getElementById('stats').textContent = `Tris: ${triangles.toLocaleString()} | Draw Calls: ${calls}`;
+    }, 250);
+  </script>
+</body>
+</html>

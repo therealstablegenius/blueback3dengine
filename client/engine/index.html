@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AXIOM0 // HYPER-ENGINE v2.0 — SDF Telemetry Core</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #04060a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow: hidden; }
+    #viewport { width: 100vw; height: 100vh; }
+    #hud {
+      position: fixed; top: 16px; left: 16px; z-index: 10;
+      background: rgba(6, 10, 18, 0.82); border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 16px 20px; border-radius: 4px; font-size: 11px; line-height: 1.7;
+      backdrop-filter: blur(12px); min-width: 330px; box-shadow: 0 0 30px rgba(14, 165, 233, 0.12);
+    }
+    .title { color: #38bdf8; font-weight: 700; letter-spacing: 0.08em; border-bottom: 1px solid #1e293b; padding-bottom: 6px; margin-bottom: 8px; }
+    .row { display: flex; justify-content: space-between; }
+    .val { color: #f8fafc; font-weight: 600; }
+    .controls { margin-top: 12px; display: flex; gap: 6px; }
+    button {
+      flex: 1; background: #0f172a; color: #38bdf8; border: 1px solid #1e293b;
+      padding: 6px 8px; font-family: inherit; font-size: 10px; cursor: pointer; border-radius: 3px;
+    }
+    button:hover { background: #1e293b; border-color: #38bdf8; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div class="title">AXIOM0 // QUANTUM SDF CORE v2.0</div>
+    <div class="row"><span>GEOMETRY MODE:</span><span class="val">INFINITE CSG SDF (0 TRIS)</span></div>
+    <div class="row"><span>MATH KERNEL:</span><span class="val">Q32.32 FIXED-POINT</span></div>
+    <div class="row"><span>MEMORY ALLOC:</span><span class="val">ZERO-GC RING (1024)</span></div>
+    <div class="row"><span>QUANTUM TICK:</span><span class="val" id="tick">0</span></div>
+    <div class="row"><span>CORE BLACKBODY:</span><span class="val" id="kelvin">3200 K</span></div>
+    <div class="row"><span>FRAME DELTA:</span><span class="val" id="dt">0.00 ms</span></div>
+    <div class="controls">
+      <button id="btn-idle">IDLE (3200K)</button>
+      <button id="btn-spin">SPIN (6800K)</button>
+      <button id="btn-jackpot">SINGULARITY (11500K)</button>
+    </div>
+  </div>
+  <div id="viewport"></div>
+
+  <script type="module">
+    import { AxiomHyperEngine } from './AxiomHyperEngine.js';
+
+    const engine = new AxiomHyperEngine(document.getElementById('viewport'));
+    engine.start();
+
+    document.getElementById('btn-idle').onclick = () =>
+      engine.injectAxiomTelemetry({ targetKelvin: 3200, angularMultiplier: 1.0, flux: 1.0 });
+    document.getElementById('btn-spin').onclick = () =>
+      engine.injectAxiomTelemetry({ targetKelvin: 6800, angularMultiplier: 8.5, flux: 1.8 });
+    document.getElementById('btn-jackpot').onclick = () =>
+      engine.injectAxiomTelemetry({ targetKelvin: 11500, angularMultiplier: 24.0, flux: 3.2 });
+
+    setInterval(() => {
+      const t = engine.getLatestTelemetry();
+      document.getElementById('tick').textContent = t.tick;
+      document.getElementById('kelvin').textContent = `${t.kelvin} K`;
+      document.getElementById('dt').textContent = `${t.frameMs} ms`;
+    }, 100);
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "slug": "orbital-relay-pod",
+  "seed": 42089,
+  "model": "sample-placeholder",
+  "coordinateSystem": "Y-up-RH-meters",
+  "dimensions": { "x": 1.2, "y": 2.4, "z": 1.2 },
+  "lods": [
+    { "name": "LOD0", "triangles": 48000 },
+    { "name": "LOD1", "triangles": 15000 },
+    { "name": "LOD2", "triangles": 3500 }
+  ],
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

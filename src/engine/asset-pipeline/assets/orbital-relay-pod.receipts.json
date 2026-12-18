@@ -1,0 +1,317 @@
+{
+  "slug": "orbital-relay-pod",
+  "seed": 42089,
+  "chainValid": true,
+  "receipts": [
+    {
+      "stage": "generate",
+      "method": "procedural-recipe",
+      "inputHash": "8d7c98257c74c279eb720c9a787b373d840309602a4e4ae4d5258f266f9d43ba",
+      "outputHash": "cef7468c86d0b276e9e2b608b804bc0732333154f0a6e67c9c41d14f2b86de7f",
+      "detail": {
+        "model": "procedural-recipe:orbital-relay-pod",
+        "triangles": 40296
+      },
+      "prev": "55bafa59c892f54b4039eba58ebb1d50b0de6fb738f2688312313deb281bf3ec",
+      "hash": "9da2ec1583264b84cd9159a2da4c90224f1e199dec04bf218f91c6c57a5caa69"
+    },
+    {
+      "stage": "retopology",
+      "method": "identity-within-budget",
+      "inputHash": "cef7468c86d0b276e9e2b608b804bc0732333154f0a6e67c9c41d14f2b86de7f",
+      "outputHash": "cef7468c86d0b276e9e2b608b804bc0732333154f0a6e67c9c41d14f2b86de7f",
+      "detail": {
+        "triangles": 40296
+      },
+      "prev": "9da2ec1583264b84cd9159a2da4c90224f1e199dec04bf218f91c6c57a5caa69",
+      "hash": "7ddea124684bab91e34249ee816d5bd191d4ddc8768fc9e6c950fa0931f17652"
+    },
+    {
+      "stage": "uv-bake",
+      "method": "source-uv0+procedural-pbr-bake",
+      "inputHash": "cef7468c86d0b276e9e2b608b804bc0732333154f0a6e67c9c41d14f2b86de7f",
+      "outputHash": "59db5c048b113f97ba613be0d41504fbb7caa46c4c3388fd17dcf6f013a8054e",
+      "detail": {
+        "textureSize": 1024,
+        "channels": "baseColor/normal/ORM(R=AO,G=Rough,B=Metal)/emissive"
+      },
+      "prev": "7ddea124684bab91e34249ee816d5bd191d4ddc8768fc9e6c950fa0931f17652",
+      "hash": "9868c7c36a6787078304caa2098acfb63bc8c05f5d015b9c0d139ef95f09f0d1"
+    },
+    {
+      "stage": "lod",
+      "method": "parametric-recipe-scales",
+      "inputHash": "cef7468c86d0b276e9e2b608b804bc0732333154f0a6e67c9c41d14f2b86de7f",
+      "outputHash": "a845e8cc352fb2cbe7deb3585f04b743a85acdc52a1c5f8f3030e1ddd1384427",
+      "detail": {
+        "triangles": {
+          "LOD0": 40296,
+          "LOD1": 13164,
+          "LOD2": 2892
+        }
+      },
+      "prev": "9868c7c36a6787078304caa2098acfb63bc8c05f5d015b9c0d139ef95f09f0d1",
+      "hash": "e2839e0102d21e23aafad5e722d5facbd103ab76e2b224fbc7f7751bf1a334da"
+    },
+    {
+      "stage": "package",
+      "method": "glb-uncompressed-deterministic",
+      "inputHash": "59db5c048b113f97ba613be0d41504fbb7caa46c4c3388fd17dcf6f013a8054e",
+      "outputHash": "1aac8753da6f02c14e19234e7769782f14dc01cc0913f20601ae3546a02171fd",
+      "detail": {
+        "bytes": 1753716
+      },
+      "prev": "e2839e0102d21e23aafad5e722d5facbd103ab76e2b224fbc7f7751bf1a334da",
+      "hash": "0cf9354c132a1a5aadbd86e2319c1017b46879d27ec94cbb148df46e0f44d4c7"
+    },
+    {
+      "stage": "validate",
+      "method": "unit04-invariant-validator",
+      "inputHash": "1aac8753da6f02c14e19234e7769782f14dc01cc0913f20601ae3546a02171fd",
+      "outputHash": "a9d7d17cd47588c7e5120060e5cff893efb28947bcff35abc318d458335d029e",
+      "detail": {
+        "ok": true,
+        "failed": []
+      },
+      "prev": "0cf9354c132a1a5aadbd86e2319c1017b46879d27ec94cbb148df46e0f44d4c7",
+      "hash": "62543f24670211f6df8e71f550aa5d0017035280da6bef9ae4b14febcd568d1b"
+    },
+    {
+      "stage": "seal",
+      "method": "manifest+receipt-chain",
+      "inputHash": "1aac8753da6f02c14e19234e7769782f14dc01cc0913f20601ae3546a02171fd",
+      "outputHash": "8dda471480173128815816a9aefc7b984bd344da1d7b78747615c27d544a1ef9",
+      "detail": {
+        "receipts": 7
+      },
+      "prev": "62543f24670211f6df8e71f550aa5d0017035280da6bef9ae4b14febcd568d1b",
+      "hash": "94221e28b7ade5d44cb94401121b30af2f791840d60bb47557f2790a83dd0ce4"
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "package size ≤ 8MB (Draco+KTX2 budget)",
+        "ok": true,
+        "detail": "1.672 MB"
+      },
+      {
+        "name": "manifest SHA-256 matches delivered bytes",
+        "ok": true,
+        "detail": "1aac8753da6f02c14e19234e7769782f14dc01cc0913f20601ae3546a02171fd"
+      },
+      {
+        "name": "manifest coordinateSystem Y-up-RH-meters",
+        "ok": true,
+        "detail": "Y-up-RH-meters"
+      },
+      {
+        "name": "manifest slug/seed/model recorded",
+        "ok": true,
+        "detail": "orbital-relay-pod seed=42089 model=procedural-recipe:orbital-relay-pod"
+      },
+      {
+        "name": "GLB parses (glTF 2.0)",
+        "ok": true,
+        "detail": "Blueback3DEngine Unit04 pipeline (deterministic)"
+      },
+      {
+        "name": "LOD0/LOD1/LOD2 nodes present",
+        "ok": true,
+        "detail": "LOD0,LOD1,LOD2"
+      },
+      {
+        "name": "LOD0 tri budget 35000-65000",
+        "ok": true,
+        "detail": "40296 tris"
+      },
+      {
+        "name": "LOD0 watertight manifold",
+        "ok": true,
+        "detail": "open=0 nonManifold=0"
+      },
+      {
+        "name": "LOD0 consistent winding (directed edges)",
+        "ok": true,
+        "detail": "0 inconsistent edges"
+      },
+      {
+        "name": "LOD0 no degenerate triangles (area<1e-6)",
+        "ok": true,
+        "detail": "0 degenerate"
+      },
+      {
+        "name": "LOD0 no duplicate faces (Z-fight proxy)",
+        "ok": true,
+        "detail": "0 duplicates"
+      },
+      {
+        "name": "LOD0 outward normals (signed volume>0, no inverted faces)",
+        "ok": true,
+        "detail": "vol=1.5999 inverted=0"
+      },
+      {
+        "name": "LOD0 unit normals present",
+        "ok": true,
+        "detail": "true"
+      },
+      {
+        "name": "LOD0 UV0 present, range [0,1]",
+        "ok": true,
+        "detail": "true"
+      },
+      {
+        "name": "LOD0 UV0 efficiency ≥72% (union coverage)",
+        "ok": true,
+        "detail": "100.0%"
+      },
+      {
+        "name": "bounding box within ±1% of manifest dimensions",
+        "ok": true,
+        "detail": "1.2000 x 2.4000 x 1.2000 vs 1.2 x 2.4 x 1.2"
+      },
+      {
+        "name": "pivot bottom-center origin (Y-up RH meters)",
+        "ok": true,
+        "detail": "minY=0.00000 centerX=0.00000 centerZ=0.00000"
+      },
+      {
+        "name": "LOD1 tri budget 12000-18000",
+        "ok": true,
+        "detail": "13164 tris"
+      },
+      {
+        "name": "LOD1 watertight manifold",
+        "ok": true,
+        "detail": "open=0 nonManifold=0"
+      },
+      {
+        "name": "LOD1 consistent winding (directed edges)",
+        "ok": true,
+        "detail": "0 inconsistent edges"
+      },
+      {
+        "name": "LOD1 no degenerate triangles (area<1e-6)",
+        "ok": true,
+        "detail": "0 degenerate"
+      },
+      {
+        "name": "LOD1 no duplicate faces (Z-fight proxy)",
+        "ok": true,
+        "detail": "0 duplicates"
+      },
+      {
+        "name": "LOD1 outward normals (signed volume>0, no inverted faces)",
+        "ok": true,
+        "detail": "vol=1.5965 inverted=0"
+      },
+      {
+        "name": "LOD1 unit normals present",
+        "ok": true,
+        "detail": "true"
+      },
+      {
+        "name": "LOD1 UV0 present, range [0,1]",
+        "ok": true,
+        "detail": "true"
+      },
+      {
+        "name": "LOD2 tri budget 2500-4500",
+        "ok": true,
+        "detail": "2892 tris"
+      },
+      {
+        "name": "LOD2 watertight manifold",
+        "ok": true,
+        "detail": "open=0 nonManifold=0"
+      },
+      {
+        "name": "LOD2 consistent winding (directed edges)",
+        "ok": true,
+        "detail": "0 inconsistent edges"
+      },
+      {
+        "name": "LOD2 no degenerate triangles (area<1e-6)",
+        "ok": true,
+        "detail": "0 degenerate"
+      },
+      {
+        "name": "LOD2 no duplicate faces (Z-fight proxy)",
+        "ok": true,
+        "detail": "0 duplicates"
+      },
+      {
+        "name": "LOD2 outward normals (signed volume>0, no inverted faces)",
+        "ok": true,
+        "detail": "vol=1.5835 inverted=0"
+      },
+      {
+        "name": "LOD2 unit normals present",
+        "ok": true,
+        "detail": "true"
+      },
+      {
+        "name": "LOD2 UV0 present, range [0,1]",
+        "ok": true,
+        "detail": "true"
+      },
+      {
+        "name": "PBR metal/roughness only (no specular-glossiness)",
+        "ok": true,
+        "detail": "1 materials"
+      },
+      {
+        "name": "packed ORM: occlusion shares metallicRoughness image (R=AO G=Rough B=Metal)",
+        "ok": true,
+        "detail": "orm image index 2"
+      },
+      {
+        "name": "normal texture present, scale 1 (OpenGL +Y)",
+        "ok": true,
+        "detail": "{\"index\":1,\"scale\":1}"
+      },
+      {
+        "name": "texture baseColor POT (2048 hero / 1024 secondary)",
+        "ok": true,
+        "detail": "1024x1024"
+      },
+      {
+        "name": "texture normal POT (2048 hero / 1024 secondary)",
+        "ok": true,
+        "detail": "1024x1024"
+      },
+      {
+        "name": "texture orm POT (2048 hero / 1024 secondary)",
+        "ok": true,
+        "detail": "1024x1024"
+      },
+      {
+        "name": "texture emissive POT (2048 hero / 1024 secondary)",
+        "ok": true,
+        "detail": "1024x1024"
+      },
+      {
+        "name": "albedo luminance within 30..243",
+        "ok": true,
+        "detail": "min=33.1 max=177.7"
+      },
+      {
+        "name": "ORM G roughness within 0.08..0.92",
+        "ok": true,
+        "detail": "0.220..0.620"
+      },
+      {
+        "name": "ORM B metallic binary",
+        "ok": true,
+        "detail": "true"
+      }
+    ],
+    "cannotVerify": [
+      "gltf-validator (Khronos) 0/0 — external tool not bundled; run in CI",
+      "Z-fighting between distinct surfaces — duplicate-face check only",
+      "texel density 10.24px/cm — reported in stats, not gated (atlas-dependent)",
+      "emissive invariant — spec truncated as received at \"Emissive:\""
+    ]
+  }
+}

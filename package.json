@@ -1,0 +1,12 @@
+{
+  "name": "blueback3dengine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Blueback 3D Engine: AxiomRenderEngine + AxiomHyperEngine + Unit 04 deterministic asset pipeline. Zero dependencies.",
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/asset-pipeline.test.js test/hyper-engine.test.js",
+    "build:pod": "node scripts/build-orbital-relay-pod.js"
+  }
+}
